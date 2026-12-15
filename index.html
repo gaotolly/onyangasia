@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 【修改处 1：浏览器标签图标 30X30.png】请确保 30X30.png 与 index.html 在同一目录，或按实际相对路径修改 -->
+  <link rel="icon" type="image/png" href="30X30.png" />
+  <!-- 【修改处 2：网页标题与 SEO 描述】 -->
+  <title>Onyang International Trade Ltd | 蕴扬国际贸易有限公司</title>
+  <meta name="description" content="Onyang International Trade Ltd (蕴扬国际贸易有限公司) — Home, About Us, Products, Application Guide, and Contact Us." />
+
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 引入 Inter 与 Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#14532d',
+              primary: '#15803d',
+              light: '#22c55e',
+              mint: '#dcfce7',
+              amber: '#d97706',
+              amberLight: '#fef3c7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+
+    .hero-bg {
+      background-color: #14532d;
+      background-image:
+        radial-gradient(at 88% 18%, rgba(217, 119, 6, 0.22) 0px, transparent 50%),
+        radial-gradient(at 12% 85%, rgba(34, 197, 94, 0.25) 0px, transparent 55%),
+        linear-gradient(135deg, #0d361d 0%, #14532d 60%, #166534 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+  <!-- =====================================================================
+       顶部导航栏
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="inline-flex items-center gap-2.5 text-slate-900 hover:text-brand-primary transition min-w-0">
+          <img
+            src="30X30.png"
+            alt="Onyang International Trade Ltd Logo"
+            class="w-7 h-7 object-contain shrink-0 rounded"
+            onerror="this.style.display='none';"
+          />
+          <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">
+            Onyang International Trade Ltd
+          </span>
+          <span class="hidden md:inline text-xs font-semibold text-brand-primary bg-brand-mint px-2 py-0.5 rounded-full shrink-0" data-i18n="brand_cn">
+            蕴扬国际贸易有限公司
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-700">
+          <a href="#home" class="hover:text-brand-primary transition" data-i18n="nav_home">Home</a>
+          <a href="#about" class="hover:text-brand-primary transition" data-i18n="nav_about">About Us</a>
+          <a href="#products" class="hover:text-brand-primary transition" data-i18n="nav_products">Products</a>
+          <a href="#guide" class="hover:text-brand-primary transition" data-i18n="nav_guide">Application Guide</a>
+          <a href="#contact" class="hover:text-brand-primary transition" data-i18n="nav_contact">Contact Us</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            id="langBtn"
+            onclick="toggleLanguage()"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-brand-mint hover:border-brand-primary text-xs font-bold text-slate-800 transition cursor-pointer"
+          >
+            中文 / EN
+          </button>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-mint hover:text-brand-primary" data-i18n="nav_home">Home</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-mint hover:text-brand-primary" data-i18n="nav_about">About Us</a>
+      <a href="#products" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-mint hover:text-brand-primary" data-i18n="nav_products">Products</a>
+      <a href="#guide" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-mint hover:text-brand-primary" data-i18n="nav_guide">Application Guide</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-mint hover:text-brand-primary" data-i18n="nav_contact">Contact Us</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         板块 1：首页 (#home)
+    ==================================================================== -->
+    <section id="home" class="hero-bg text-white py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold" data-i18n="home_badge">
+              Onyang International Trade Ltd · 蕴扬国际贸易有限公司
+            </span>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="home_title">
+              Sustainable Insect Protein & Circular Agri-Ingredients
+            </h1>
+
+            <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl" data-i18n="home_desc">
+              Reliable supply of defatted insect meals, dried larvae, insect oil, and organic frass for feed formulation, pet nutrition, aquaculture, and agriculture.
+            </p>
+
+            <div class="flex flex-wrap gap-3.5 pt-2">
+              <a href="#products" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                <span data-i18n="home_cta_primary">Explore Products</span>
+              </a>
+              <a href="#contact" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">
+                <span data-i18n="home_cta_secondary">Contact Us</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-5 backdrop-blur-sm">
+              <img
+                src="images/fcty04.jpg"
+                alt="Onyang International Trade Ltd Home Visual"
+                class="w-full h-48 object-cover rounded-xl mb-4"
+                onerror="this.style.display='none';"
+              />
+              <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2" data-i18n="home_card_tag">BUSINESS OVERVIEW</div>
+              <ul class="space-y-2.5 text-sm text-emerald-50">
+                <li class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span data-i18n="home_item_1">Protein Line</span>
+                  <span class="font-semibold text-amber-300" data-i18n="home_val_1">Defatted Meal / Dried</span>
+                </li>
+                <li class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span data-i18n="home_item_2">Oil & Frass</span>
+                  <span class="font-semibold text-amber-300" data-i18n="home_val_2">Insect Oil / Frass</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span data-i18n="home_item_3">Service Scope</span>
+                  <span class="font-semibold text-emerald-300" data-i18n="home_val_3">Samples · Global Trade</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         板块 2：公司简介 (#about)
+    ==================================================================== -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden p-3">
+              <img
+                src="images/fcty01.jpg"
+                alt="蕴扬国际贸易有限公司 Onyang International Trade Ltd"
+                class="w-full h-64 object-cover rounded-xl"
+                onerror="this.style.display='none';"
+              />
+              <div class="p-3 text-xs text-slate-500 flex items-center justify-between">
+                <span class="font-semibold text-slate-700">Onyang International Trade Ltd</span>
+                <span data-i18n="about_img_note">Onyang International Trade Ltd</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-mint px-3 py-1 rounded-full" data-i18n="about_tag">
+              ABOUT US · 公司简介
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="about_title">
+              Onyang International Trade Ltd（蕴扬国际贸易有限公司）
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="about_p1">
+              Onyang International Trade Ltd (蕴扬国际贸易有限公司) focuses on sourcing and trading insect-based ingredients and circular agricultural inputs for feed, aquaculture, pet care, and crop customers.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="about_p2">
+              We prioritize consistent specifications, moisture-protective export packaging, and clear documentation, supporting sample evaluation and tailored order fulfillment.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-sm font-bold text-slate-900" data-i18n="about_f1_t">Clear Specs</div>
+                <div class="text-xs text-slate-500 mt-1" data-i18n="about_f1_d">Defined protein, fat, moisture & mesh ranges</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-sm font-bold text-slate-900" data-i18n="about_f2_t">Broad Range</div>
+                <div class="text-xs text-slate-500 mt-1" data-i18n="about_f2_d">Meals, dried larvae, insect oil & frass</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-sm font-bold text-slate-900" data-i18n="about_f3_t">Responsive Support</div>
+                <div class="text-xs text-slate-500 mt-1" data-i18n="about_f3_d">Bilingual coordination & sample dispatch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         板块 3：产品信息 (#products)
+    ==================================================================== -->
+    <section id="products" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-mint px-3 py-1 rounded-full" data-i18n="prod_tag">
+              PRODUCTS · 产品信息
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" data-i18n="prod_title">
+              Core Product Catalog
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="productFilterBar">
+            <button type="button" onclick="filterProducts('all')" data-filter="all" class="prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-primary text-white cursor-pointer" data-i18n="filter_all">All</button>
+            <button type="button" onclick="filterProducts('powder')" data-filter="powder" class="prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-i18n="filter_powder">Protein Meal</button>
+            <button type="button" onclick="filterProducts('dried')" data-filter="dried" class="prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-i18n="filter_dried">Dried Larvae</button>
+            <button type="button" onclick="filterProducts('oil_frass')" data-filter="oil_frass" class="prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-i18n="filter_oil_frass">Oil & Frass</button>
+          </div>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         板块 4：应用指南 (#guide)
+    ==================================================================== -->
+    <section id="guide" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full" data-i18n="guide_tag">
+            APPLICATION GUIDE · 应用指南
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" data-i18n="guide_title">
+            Application Scenarios & Selection Reference
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="guide_subtitle">
+            Switch application tabs to view ingredient matching notes and formulation tips (adjust inclusion rates based on target species stage and cost modeling).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 mb-6" id="guideTabBar"></div>
+
+        <div id="guidePanel" class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         板块 5：联系我们 (#contact)
+    ==================================================================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-mint px-3 py-1 rounded-full" data-i18n="contact_tag">
+            CONTACT US · 联系我们
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2" data-i18n="contact_title">
+            Contact Onyang International Trade Ltd
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2" data-i18n="contact_subtitle">
+            For sample requests, current specification sheets, or supply inquiries, reach out via the channels below or send a message.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-4">
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase" data-i18n="c_company_label">Company Name</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">Onyang International Trade Ltd（蕴扬国际贸易有限公司）</div>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase" data-i18n="c_phone_label">Phone / WeChat / WhatsApp</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">+82 010-2264-6348</div>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase" data-i18n="c_email_label">Email</div>
+                <a href="mailto:onyangkorea@gmail.com" class="inline-block text-sm font-bold text-brand-primary hover:underline mt-0.5">
+                  onyangkorea@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase" data-i18n="c_addr_label">Office & Dispatch Notes</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5" data-i18n="c_addr_val">M1802 IT Centre 32 Songdogwahak-ro, Yeonsu-gu Incheon, Republic of Korea</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_name">Name *</label>
+                  <input id="senderName" name="name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                </div>
+                <div>
+                  <label for="senderContact" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_contact">Phone / Email / WeChat *</label>
+                  <input id="senderContact" name="contact" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+                </div>
+              </div>
+
+              <div>
+                <label for="senderProduct" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_product">Product of Interest</label>
+                <input id="senderProduct" name="product" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary" />
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="form_msg">Requirements *</label>
+                <textarea id="senderMessage" name="message" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary"></textarea>
+              </div>
+
+              <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+              <button id="submitBtn" type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-dark disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer" data-i18n="form_submit">
+                Submit Inquiry
+              </button>
+
+              <div id="formFeedback" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       页脚
+  ====================================================================== -->
+  <footer class="bg-brand-dark text-emerald-100/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2.5 text-white font-bold text-sm sm:text-base">
+          <img
+            src="30X30.png"
+            alt="Onyang International Trade Ltd Logo"
+            class="w-7 h-7 object-contain shrink-0 rounded bg-white/95 p-0.5"
+            onerror="this.style.display='none';"
+          />
+          <span>Onyang International Trade Ltd</span>
+          <span class="text-xs font-normal text-amber-300" data-i18n="footer_cn">蕴扬国际贸易有限公司</span>
+        </div>
+        <p class="text-xs text-emerald-200/70" data-i18n="footer_copy">
+          © 2026 Onyang International Trade Ltd（蕴扬国际贸易有限公司）. All rights reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-4 text-xs font-medium text-emerald-100/85">
+        <a href="#home" class="hover:text-amber-300 transition" data-i18n="nav_home">Home</a>
+        <a href="#about" class="hover:text-amber-300 transition" data-i18n="nav_about">About Us</a>
+        <a href="#products" class="hover:text-amber-300 transition" data-i18n="nav_products">Products</a>
+        <a href="#guide" class="hover:text-amber-300 transition" data-i18n="nav_guide">Application Guide</a>
+        <a href="#contact" class="hover:text-amber-300 transition" data-i18n="nav_contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/d9b3100b53e2ff3760c6b867debcb607';
+
+    let currentLang = 'en';
+    let currentProductFilter = 'all';
+    let currentGuideIndex = 0;
+
+    // -----------------------------------------------------------------------
+    // 【修改处 7：产品信息数据】
+    // -----------------------------------------------------------------------
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        category: 'powder',
+        catLabel: { zh: '蛋白粉', en: 'Protein Meal' },
+        name: { zh: '黄粉虫脱脂蛋白粉', en: 'Defatted Mealworm Meal' },
+        spec: { zh: '粗蛋白 55%+ · 细度 120–140 目', en: 'Crude Protein 55%+ · 120–140 Mesh' },
+        desc: {
+          zh: '物理脱脂与超微粉碎工艺，粉质细腻、适口性好，适用于水产与宠物配方。',
+          en: 'Physically defatted and finely milled for consistent dispersion in aqua and pet diets.'
+        },
+        imageUrl: 'images/pdr03.jpg'
+      },
+      {
+        id: 'p2',
+        category: 'powder',
+        catLabel: { zh: '蛋白粉', en: 'Protein Meal' },
+        name: { zh: '黑水虻脱脂蛋白粉', en: 'Defatted BSF Larvae Meal' },
+        spec: { zh: '粗蛋白 48%+ · 均衡矿物质', en: 'Crude Protein 48%+ · Balanced Minerals' },
+        desc: {
+          zh: '由黑水虻幼虫脱脂加工而成，适合畜禽、水产及功能性饲料原料搭配。',
+          en: 'Processed from Black Soldier Fly larvae for livestock, aquaculture, and feed blends.'
+        },
+        imageUrl: 'images/pdr04.jpg'
+      },
+      {
+        id: 'p3',
+        category: 'dried',
+        catLabel: { zh: '干燥虫体', en: 'Dried Larvae' },
+        name: { zh: '微波烘干黄粉虫干', en: 'Microwave-Dried Mealworms' },
+        spec: { zh: '水分 ≤6% · 完整虫体/碎粒可选', en: 'Moisture ≤6% · Whole or Crushed' },
+        desc: {
+          zh: '保留虫体天然形态与风味，便于观赏鱼、爬宠、鸟类及宠物零食应用。',
+          en: 'Retains natural shape and aroma for ornamental fish, reptiles, birds, and pet treats.'
+        },
+        imageUrl: 'images/dry01.jpg'
+      },
+      {
+        id: 'p4',
+        category: 'dried',
+        catLabel: { zh: '干燥虫体', en: 'Dried Larvae' },
+        name: { zh: '低温烘干黑水虻虫干', en: 'Low-Temp Dried BSF Larvae' },
+        spec: { zh: '水分 ≤6% · 批量包装可定制', en: 'Moisture ≤6% · Bulk Packaging Available' },
+        desc: {
+          zh: '温和烘干控制热敏营养流失，适合整虫投喂或二次粉碎加工。',
+          en: 'Gentle drying helps preserve nutrient integrity for direct feeding or further milling.'
+        },
+        imageUrl: 'images/dry03.jpg'
+      },
+      {
+        id: 'p5',
+        category: 'oil_frass',
+        catLabel: { zh: '油脂与虫沙', en: 'Oil & Frass' },
+        name: { zh: '精炼昆虫油脂', en: 'Refined Insect Oil' },
+        spec: { zh: '高能量来源 · 桶装/吨桶供应', en: 'High-Energy Lipid · Drum / IBC Supply' },
+        desc: {
+          zh: '脱脂环节提取的昆虫油脂，可作为饲料能量补充或日化/衍生原料基础。',
+          en: 'Extracted during defatting as a concentrated energy source or downstream material.'
+        },
+        imageUrl: 'images/oil01.jpg'
+      },
+      {
+        id: 'p6',
+        category: 'oil_frass',
+        catLabel: { zh: '油脂与虫沙', en: 'Oil & Frass' },
+        name: { zh: '生物有机虫沙基料', en: 'Organic Insect Frass' },
+        spec: { zh: '循环农业基质 · 袋装/散装可议', en: 'Circular Ag-Substrate · Bag / Bulk' },
+        desc: {
+          zh: '昆虫养殖副产物经规范处理后的有机基质，可用于土壤改良与园艺种植。',
+          en: 'Processed insect rearing frass supporting soil conditioning and sustainable crop care.'
+        },
+        imageUrl: 'images/oil02.jpg'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 【修改处 8：应用指南数据 + 对应 PDF 下载链接】
+    // -----------------------------------------------------------------------
+    const GUIDE_TABS = [
+      {
+        tab: { zh: '水产养殖', en: 'Aquaculture' },
+        heading: { zh: '水产饲料中的昆虫蛋白与虫干应用', en: 'Using Insect Ingredients in Aquafeed' },
+        summary: {
+          zh: '脱脂虫粉可作为鱼粉的补充或部分替代蛋白源，细度均匀有助于颗粒料成型与消化吸收；虫干亦可用于特种水产诱食。',
+          en: 'Defatted insect meals complement or partially replace fishmeal with fine particle size for pellet stability, while dried larvae support specialty species.'
+        },
+        tips: [
+          { zh: '先以小比例梯度试喂，观察采食速度、饵料系数与水体稳定性。', en: 'Start with graded inclusion trials and monitor feed intake, FCR, and water stability.' },
+          { zh: '关注粗蛋白、粗脂肪、灰分及水分指标，匹配不同鱼虾阶段的营养需求。', en: 'Align crude protein, fat, ash, and moisture specs with target species life stages.' }
+        ],
+        pdfs: [
+          {
+            url: 'guides/Black_Soldier_Fly_Larvae_Meal_in_Aquafeed_An_Overview.pdf',
+            filename: 'Black_Soldier_Fly_Larvae_Meal_in_Aquafeed_An_Overview.pdf',
+            title: {
+              zh: '水产饲料中的黑水虻幼虫粉：综述 (PDF)',
+              en: 'Black Soldier Fly Larvae Meal in Aquafeed: An Overview (PDF)'
+            }
+          },
+          {
+            url: 'guides/Black_Soldier_Fly_Larvae_Meal_as_a_Fishmeal_Alternative_for_Largemouth_Bass.pdf',
+            filename: 'Black_Soldier_Fly_Larvae_Meal_as_a_Fishmeal_Alternative_for_Largemouth_Bass.pdf',
+            title: {
+              zh: '大口黑鲈养殖中黑水虻虫粉替代鱼粉实用建议 (PDF)',
+              en: 'Black Soldier Fly Larvae Meal as a Fishmeal Alternative for Largemouth Bass (PDF)'
+            }
+          }
+        ]
+      },
+      {
+        tab: { zh: '宠物食品', en: 'Pet Nutrition' },
+        heading: { zh: '犬猫主粮、零食与特种宠物喂养参考', en: 'Pet Diets, Treats & Specialty Feeding' },
+        summary: {
+          zh: '昆虫原料具有可持续、原料来源清晰的特点，常用于功能性宠物粮、低敏/新型蛋白配方以及爬宠、鸟类与观赏鱼喂养。',
+          en: 'Insect ingredients support sustainable and novel-protein pet formulations, as well as reptile, bird, and ornamental fish feeding.'
+        },
+        tips: [
+          { zh: '干粮与膨化粮建议重点核查粉体细度、过氧化值/酸价及密封防潮包装。', en: 'For dry/extruded pet food, verify mesh size, lipid freshness, and moisture-barrier packaging.' },
+          { zh: '整虫干制产品建议按宠物个体体型与日粮结构合理搭配投喂。', en: 'For whole dried larvae, balance portion size with the animal’s overall daily diet.' }
+        ],
+        pdfs: [
+          {
+            url: 'guides/Defatted_Black_Soldier_Fly_Meal_for_Chinese_Mitten_Crab_Farming.pdf',
+            filename: 'Defatted_Black_Soldier_Fly_Meal_for_Chinese_Mitten_Crab_Farming.pdf',
+            title: {
+              zh: '中华绒螯蟹养殖中脱脂黑水虻虫粉的益处与实际应用 (PDF)',
+              en: 'Defatted Black Soldier Fly Meal for Chinese Mitten Crab Farming (PDF)'
+            }
+          },
+          {
+            url: 'guides/Defatted_Black_Soldier_Fly_Meal_for_Mink_Farming_Benefits_and_Guidance.pdf',
+            filename: 'Defatted_Black_Soldier_Fly_Meal_for_Mink_Farming_Benefits_and_Guidance.pdf',
+            title: {
+              zh: '水貂养殖中的脱脂黑水虻虫粉：益处与实用指南 (PDF)',
+              en: 'Defatted Black Soldier Fly Meal for Mink Farming: Benefits and Guidance (PDF)'
+            }
+          }
+        ]
+      },
+      {
+        tab: { zh: '畜禽与循环农业', en: 'Livestock & Ag' },
+        heading: { zh: '畜禽日粮搭配与有机虫沙种植应用', en: 'Livestock Diet Support & Frass in Agriculture' },
+        summary: {
+          zh: '在畜禽养殖与循环农业场景中，昆虫蛋白与虫油可作为营养补充选项，虫沙则可服务于园艺与土壤有机质提升。',
+          en: 'Insect protein and oil serve as nutritional inputs in livestock programs, while frass supports soil organic matter and horticulture.'
+        },
+        tips: [
+          { zh: '结合当地法规与动物生长阶段确定添加比例，并索取对应批次检测单。', en: 'Follow local feed regulations and life-stage targets, and request batch test records.' },
+          { zh: '虫沙施用前请结合基质含水率与作物类型进行规范混配。', en: 'Blend frass according to substrate moisture and crop requirements prior to application.' }
+        ],
+        pdfs: [
+          {
+            url: 'guides/Defatted_Yellow_Mealworm_Protein_Meal_in_Poultry_Farming.pdf',
+            filename: 'Defatted_Yellow_Mealworm_Protein_Meal_in_Poultry_Farming.pdf',
+            title: {
+              zh: '家禽养殖中的脱脂黄粉虫蛋白粉应用指南 (PDF)',
+              en: 'Defatted Yellow Mealworm Protein Meal in Poultry Farming (PDF)'
+            }
+          }
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 中英文文本字典
+    // -----------------------------------------------------------------------
+    const I18N = {
+      zh: {
+        brand_cn: '蕴扬国际贸易有限公司',
+        nav_home: '首页',
+        nav_about: '公司简介',
+        nav_products: '产品信息',
+        nav_guide: '应用指南',
+        nav_contact: '联系我们',
+        home_badge: '蕴扬国际贸易有限公司 · Onyang International Trade Ltd',
+        home_title: '专注于可持续昆虫蛋白与循环农业原料供应',
+        home_desc: '为饲料配方、宠物食品、水产养殖及生态农业提供指标清晰、批次稳定的昆虫蛋白粉、干燥虫体、昆虫油脂与有机虫沙基料。',
+        home_cta_primary: '查看产品信息',
+        home_cta_secondary: '联系我们询盘',
+        home_card_tag: '核心业务概览',
+        home_item_1: '蛋白原料系列',
+        home_val_1: '脱脂虫粉 / 虫干',
+        home_item_2: '油脂与循环基料',
+        home_val_2: '昆虫油脂 / 虫沙',
+        home_item_3: '服务模式',
+        home_val_3: '样品支持 · 贸易交付',
+        about_tag: '公司简介 · ABOUT US',
+        about_title: '蕴扬国际贸易有限公司（Onyang International Trade Ltd）',
+        about_img_note: '蕴扬国际贸易有限公司',
+        about_p1: '蕴扬国际贸易有限公司（Onyang International Trade Ltd）聚焦昆虫蛋白基料与绿色循环农业产品的供应链整合与贸易服务，致力于连接稳定生产基地与国内外饲料、水产、宠物及种植客户。',
+        about_p2: '我们重视每一批货物的理化指标一致性、包装防潮性与单证规范性，可根据客户应用场景提供样品测试、规格确认与灵活的交付方案。',
+        about_f1_t: '指标透明',
+        about_f1_d: '明确蛋白、脂肪、水分与细度区间',
+        about_f2_t: '品类齐全',
+        about_f2_d: '覆盖蛋白粉、虫干、虫油与虫沙',
+        about_f3_t: '沟通高效',
+        about_f3_d: '支持中英双语对接与样品寄送',
+        prod_tag: '产品信息 · PRODUCTS',
+        prod_title: '主营产品信息一览',
+        filter_all: '全部',
+        filter_powder: '蛋白粉',
+        filter_dried: '干燥虫体',
+        filter_oil_frass: '油脂与虫沙',
+        guide_tag: '应用指南 · APPLICATION GUIDE',
+        guide_title: '常见应用场景与选型参考',
+        guide_subtitle: '切换不同应用方向查看原料匹配思路与配方调试建议（实际添加比例请结合目标动物阶段与配方成本测算）。',
+        guide_dl_heading: '技术指导资料下载（点击直接下载 PDF）：',
+        guide_dl_btn: '下载 PDF',
+        contact_tag: '联系我们 · CONTACT US',
+        contact_title: '联系蕴扬国际贸易有限公司',
+        contact_subtitle: '如需索取样品、确认最新规格指标或洽谈供货合作，请通过以下方式联系我们或直接留言。',
+        c_company_label: '公司名称',
+        c_phone_label: '电话 / 微信 / WhatsApp',
+        c_email_label: '电子邮箱',
+        c_addr_label: '办公与发货说明',
+        c_addr_val: 'M1802 IT Centre 32 Songdogwahak-ro, Yeonsu-gu Incheon, Republic of Korea',
+        form_name: '姓名 *',
+        form_contact: '电话 / 邮箱 / 微信 *',
+        form_product: '意向产品',
+        form_msg: '需求说明 *',
+        form_submit: '提交咨询信息',
+        form_sending: '正在提交...',
+        form_success: '咨询已发送！我们会尽快与您联系（首次使用该收件邮箱时，请先点击收件箱中的验证激活邮件）。',
+        form_error: '提交失败，请稍后重试或直接发邮件至 onyangkorea@gmail.com。',
+        footer_cn: '蕴扬国际贸易有限公司',
+        footer_copy: '© 2026 Onyang International Trade Ltd（蕴扬国际贸易有限公司）. All rights reserved.'
+      },
+      en: {
+        brand_cn: '蕴扬国际贸易有限公司',
+        nav_home: 'Home',
+        nav_about: 'About Us',
+        nav_products: 'Products',
+        nav_guide: 'Application Guide',
+        nav_contact: 'Contact Us',
+        home_badge: 'Onyang International Trade Ltd · 蕴扬国际贸易有限公司',
+        home_title: 'Sustainable Insect Protein & Circular Agri-Ingredients',
+        home_desc: 'Reliable supply of defatted insect meals, dried larvae, insect oil, and organic frass for feed formulation, pet nutrition, aquaculture, and agriculture.',
+        home_cta_primary: 'Explore Products',
+        home_cta_secondary: 'Contact Us',
+        home_card_tag: 'BUSINESS OVERVIEW',
+        home_item_1: 'Protein Line',
+        home_val_1: 'Defatted Meal / Dried',
+        home_item_2: 'Oil & Frass',
+        home_val_2: 'Insect Oil / Frass',
+        home_item_3: 'Service Scope',
+        home_val_3: 'Samples · Global Trade',
+        about_tag: 'ABOUT US · 公司简介',
+        about_title: 'Onyang International Trade Ltd（蕴扬国际贸易有限公司）',
+        about_img_note: 'Onyang International Trade Ltd',
+        about_p1: 'Onyang International Trade Ltd (蕴扬国际贸易有限公司) focuses on sourcing and trading insect-based ingredients and circular agricultural inputs for feed, aquaculture, pet care, and crop customers.',
+        about_p2: 'We prioritize consistent specifications, moisture-protective export packaging, and clear documentation, supporting sample evaluation and tailored order fulfillment.',
+        about_f1_t: 'Clear Specs',
+        about_f1_d: 'Defined protein, fat, moisture & mesh ranges',
+        about_f2_t: 'Broad Range',
+        about_f2_d: 'Meals, dried larvae, insect oil & frass',
+        about_f3_t: 'Responsive Support',
+        about_f3_d: 'Bilingual coordination & sample dispatch',
+        prod_tag: 'PRODUCTS · 产品信息',
+        prod_title: 'Core Product Catalog',
+        filter_all: 'All',
+        filter_powder: 'Protein Meal',
+        filter_dried: 'Dried Larvae',
+        filter_oil_frass: 'Oil & Frass',
+        guide_tag: 'APPLICATION GUIDE · 应用指南',
+        guide_title: 'Application Scenarios & Selection Reference',
+        guide_subtitle: 'Switch application tabs to view ingredient matching notes and formulation tips (adjust inclusion rates based on target species stage and cost modeling).',
+        guide_dl_heading: 'Technical Guidance Downloads (Click to download PDF):',
+        guide_dl_btn: 'Download PDF',
+        contact_tag: 'CONTACT US · 联系我们',
+        contact_title: 'Contact Onyang International Trade Ltd',
+        contact_subtitle: 'For sample requests, current specification sheets, or supply inquiries, reach out via the channels below or send a message.',
+        c_company_label: 'Company Name',
+        c_phone_label: 'Phone / WeChat / WhatsApp',
+        c_email_label: 'Email',
+        c_addr_label: 'Office & Dispatch Notes',
+        c_addr_val: 'M1802 IT Centre 32 Songdogwahak-ro, Yeonsu-gu Incheon, Republic of Korea',
+        form_name: 'Name *',
+        form_contact: 'Phone / Email / WeChat *',
+        form_product: 'Product of Interest',
+        form_msg: 'Requirements *',
+        form_submit: 'Submit Inquiry',
+        form_sending: 'Submitting...',
+        form_success: 'Inquiry sent! We will contact you shortly.',
+        form_error: 'Submission failed. Please try again later or email onyangkorea@gmail.com directly.',
+        footer_cn: '蕴扬国际贸易有限公司',
+        footer_copy: '© 2026 Onyang International Trade Ltd（蕴扬国际贸易有限公司）. All rights reserved.'
+      }
+    };
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+      const dict = I18N[currentLang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+      renderProducts();
+      renderGuide();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      applyLanguage();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function filterProducts(category) {
+      currentProductFilter = category;
+      document.querySelectorAll('.prod-filter-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.className = isActive
+          ? 'prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-primary text-white cursor-pointer'
+          : 'prod-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer';
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      const list = currentProductFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((item) => item.category === currentProductFilter);
+
+      grid.innerHTML = list.map((item) => {
+        const imgHtml = item.imageUrl
+          ? `<img src="${item.imageUrl}" alt="${item.name[currentLang]}" class="w-full h-40 object-cover rounded-xl mb-4" onerror="this.style.display='none';" />`
+          : '';
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-xs">
+            <div>
+              ${imgHtml}
+              <span class="inline-block text-xs font-semibold text-brand-primary bg-brand-mint px-2.5 py-0.5 rounded-full mb-3">
+                ${item.catLabel[currentLang]}
+              </span>
+              <h3 class="text-lg font-bold text-slate-900">${item.name[currentLang]}</h3>
+              <p class="text-xs font-semibold text-amber-700 mt-1">${item.spec[currentLang]}</p>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">${item.desc[currentLang]}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGuide() {
+      const tabBar = document.getElementById('guideTabBar');
+      const panel = document.getElementById('guidePanel');
+      if (!tabBar || !panel) return;
+      const dict = I18N[currentLang] || I18N.en;
+
+      tabBar.innerHTML = GUIDE_TABS.map((g, idx) => {
+        const active = idx === currentGuideIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectGuideTab(${idx})"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              active
+                ? 'bg-brand-primary text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }"
+          >
+            ${g.tab[currentLang]}
+          </button>
+        `;
+      }).join('');
+
+      const current = GUIDE_TABS[currentGuideIndex] || GUIDE_TABS[0];
+
+      // 渲染该标签页对应的 PDF 下载卡片
+      let pdfSectionHtml = '';
+      if (Array.isArray(current.pdfs) && current.pdfs.length > 0) {
+        const pdfLinksHtml = current.pdfs.map((pdf) => `
+          <a
+            href="${pdf.url}"
+            download="${pdf.filename}"
+            class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-primary hover:bg-brand-mint/40 transition group"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-50 text-red-600 font-bold text-xs shrink-0 border border-red-100">
+                PDF
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-brand-dark leading-snug">
+                ${pdf.title[currentLang]}
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-primary group-hover:bg-brand-dark text-white text-xs font-bold shrink-0 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+              </svg>
+              ${dict.guide_dl_btn}
+            </span>
+          </a>
+        `).join('');
+
+        pdfSectionHtml = `
+          <div class="mt-6 pt-5 border-t border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              ${dict.guide_dl_heading}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${pdfLinksHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <h3 class="text-xl font-bold text-slate-900">${current.heading[currentLang]}</h3>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">${current.summary[currentLang]}</p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-700 list-disc pl-5">
+          ${current.tips.map((t) => `<li>${t[currentLang]}</li>`).join('')}
+        </ul>
+        ${pdfSectionHtml}
+      `;
+    }
+
+    function selectGuideTab(idx) {
+      currentGuideIndex = idx;
+      renderGuide();
+    }
+
+    function showFeedback(message, isError) {
+      const feedback = document.getElementById('formFeedback');
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.className = isError
+        ? 'p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium'
+        : 'p-3.5 rounded-xl bg-brand-mint text-brand-dark text-xs sm:text-sm font-medium';
+      feedback.classList.remove('hidden');
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('submitBtn');
+      const dict = I18N[currentLang] || I18N.en;
+
+      const payload = {
+        name: document.getElementById('senderName').value.trim(),
+        contact: document.getElementById('senderContact').value.trim(),
+        product: document.getElementById('senderProduct').value.trim(),
+        message: document.getElementById('senderMessage').value.trim(),
+        _subject: `Website Inquiry (${currentLang.toUpperCase()}): ${document.getElementById('senderName').value.trim()}`,
+        _template: 'table'
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.form_sending;
+      }
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Submit failed');
+        }
+
+        showFeedback(dict.form_success, false);
+        form.reset();
+      } catch (err) {
+        showFeedback(dict.form_error, true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dict.form_submit;
+        }
+      }
+    }
+
+    // 页面加载时默认渲染英文
+    applyLanguage();
+  </script>
+</body>
+</html>
